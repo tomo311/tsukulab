@@ -1,0 +1,131 @@
+{
+  "categories": [
+    {
+      "id": "vegetable",
+      "ja": "やさい",
+      "en": "Vegetables"
+    },
+    {
+      "id": "animal",
+      "ja": "どうぶつ",
+      "en": "Animals"
+    },
+    {
+      "id": "vehicle",
+      "ja": "のりもの",
+      "en": "Vehicles"
+    }
+  ],
+  "questions": [
+    {
+      "id": "tomato",
+      "category": "vegetable",
+      "answer": {
+        "ja": "トマト",
+        "en": "Tomato"
+      },
+      "image": "images/tomato.webp",
+      "level": 1
+    },
+    {
+      "id": "cucumber",
+      "category": "vegetable",
+      "answer": {
+        "ja": "きゅうり",
+        "en": "Cucumber"
+      },
+      "image": "images/cucumber.webp",
+      "level": 1
+    },
+    {
+      "id": "carrot",
+      "category": "vegetable",
+      "answer": {
+        "ja": "にんじん",
+        "en": "Carrot"
+      },
+      "image": "images/carrot.webp",
+      "level": 1
+    },
+    {
+      "id": "eggplant",
+      "category": "vegetable",
+      "answer": {
+        "ja": "なす",
+        "en": "Eggplant"
+      },
+      "image": "images/eggplant.webp",
+      "level": 2
+    },
+    {
+      "id": "green_pepper",
+      "category": "vegetable",
+      "answer": {
+        "ja": "ピーマン",
+        "en": "Green pepper"
+      },
+      "image": "images/green_pepper.webp",
+      "level": 2
+    },
+    {
+      "id": "cabbage",
+      "category": "vegetable",
+      "answer": {
+        "ja": "キャベツ",
+        "en": "Cabbage"
+      },
+      "image": "images/cabbage.webp",
+      "level": 2
+    },
+    {
+      "id": "onion",
+      "category": "vegetable",
+      "answer": {
+        "ja": "たまねぎ",
+        "en": "Onion"
+      },
+      "image": "images/onion.webp",
+      "level": 2
+    },
+    {
+      "id": "lotus_root",
+      "category": "vegetable",
+      "answer": {
+        "ja": "れんこん",
+        "en": "Lotus root"
+      },
+      "image": "images/lotus_root.webp",
+      "level": 3
+    },
+    {
+      "id": "watermelon",
+      "category": "vegetable",
+      "answer": {
+        "ja": "すいか",
+        "en": "Watermelon"
+      },
+      "image": "images/watermelon.webp",
+      "level": 1
+    },
+    {
+      "id": "pineapple",
+      "category": "vegetable",
+      "answer": {
+        "ja": "パイナップル",
+        "en": "Pineapple"
+      },
+      "image": "images/pineapple.webp",
+      "level": 2
+    },
+    {
+      "id": "shiitake",
+      "category": "vegetable",
+      "answer": {
+        "ja": "しいたけ",
+        "en": "Shiitake mushroom"
+      },
+      "image": "images/shiitake.webp",
+      "level": 3
+    }
+  ]
+}
