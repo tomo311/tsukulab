@@ -70,7 +70,7 @@
     }
     /* カテゴリのボタンと「ぜんぶ もんだい」は同じ大きさ */
     .category-list .btn, #randomBtn { font-size: 20px; padding: 12px 24px; }
-    #randomBtn { margin-top: 16px; }
+    #randomBtn { margin-top: 16px; margin-bottom: 12px; }
     .start-label { font-size: 20px; font-weight: 700; margin: 8px 0 -4px; }
 
     /* 問題画面 */
@@ -135,6 +135,52 @@
       100% { transform: scale(1); }
     }
     .hidden { visibility: hidden; }
+
+    /* ===== もんだい いちらん画面 ===== */
+    #listBtn { font-size: 20px; padding: 12px 24px; }
+    #list { justify-content: flex-start; padding-top: 64px; }   /* 左上の もどるボタンの分あける */
+    .list-tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .list-tabs .btn { font-size: 18px; padding: 10px 22px; }
+    /* 選んでいないカテゴリは白いボタン */
+    .list-tabs .btn:not(.active) { background: #fff; color: #3d8bff; box-shadow: 0 4px 0 #c9dcff; }
+    .list-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);   /* スマホは1行に2つ */
+      gap: 12px;
+      width: 100%;
+      max-width: 900px;
+      margin-top: 8px;
+    }
+    @media (min-width: 768px) {
+      .list-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }   /* PCは1行に3つ */
+    }
+    .list-card {
+      padding: 0;
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-family: inherit;
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .list-card:active { transform: scale(0.97); }
+    .list-thumb {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 3px 10px rgba(0,0,0,.12);
+    }
+    .list-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4%;
+    }
+    .list-name { margin-top: 8px; font-size: clamp(16px, 4.5vw, 22px); font-weight: 700; }
   </style>
 </head>
 <body>
@@ -149,6 +195,14 @@
     <div class="start-label">ゲームを はじめる</div>
     <div class="category-list" id="categoryList"></div>
     <button class="btn" id="randomBtn">ぜんぶ もんだい</button>
+    <button class="btn green" id="listBtn">もんだい いちらん</button>
+  </section>
+
+  <!-- もんだい いちらん画面 -->
+  <section id="list" class="screen">
+    <button class="back-btn" id="listBackBtn">◀ トップへ もどる</button>
+    <div class="list-tabs" id="listTabs"></div>
+    <div class="list-grid" id="listGrid"></div>
   </section>
 
   <!-- 問題画面 -->
@@ -235,6 +289,56 @@
         list.appendChild(btn);
       });
       $("randomBtn").onclick = () => startGame(data.questions);
+      buildList();
+    }
+
+    // ===== もんだい いちらん =====
+    function buildList() {
+      const tabs = $("listTabs");
+      tabs.innerHTML = "";
+      data.categories.forEach((cat) => {
+        if (!data.questions.some((q) => q.category === cat.id)) return;
+        const btn = document.createElement("button");
+        btn.className = "btn blue";
+        btn.textContent = cat.ja;
+        btn.dataset.category = cat.id;
+        btn.onclick = () => renderList(cat.id);
+        tabs.appendChild(btn);
+      });
+      const first = tabs.querySelector("button");
+      if (first) renderList(first.dataset.category);
+    }
+
+    // 選んだカテゴリのイラストを全部ならべる（スポットライトなし、日本語だけ）
+    function renderList(categoryId) {
+      $("listTabs").querySelectorAll("button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.category === categoryId);
+      });
+      const grid = $("listGrid");
+      grid.innerHTML = "";
+      data.questions.filter((q) => q.category === categoryId).forEach((q) => {
+        const card = document.createElement("button");
+        card.className = "list-card";
+        card.innerHTML = `<div class="list-thumb"><img loading="lazy" alt=""></div><div class="list-name"></div>`;
+        card.querySelector("img").src = q.image;
+        card.querySelector(".list-name").textContent = q.answer.ja;
+        card.onclick = () => startSingle(q);   // タップしたら、その1問だけを出す
+        grid.appendChild(card);
+      });
+    }
+
+    function showList() {
+      stopTopSpot();
+      showScreen("list");
+    }
+
+    // 1問だけ遊ぶ（クリアしたら「トップに もどる」が出る）
+    function startSingle(q) {
+      queue = [q];
+      index = 0;
+      stopTopSpot();
+      showScreen("quiz");
+      showQuestion();
     }
 
     function shuffle(arr) {
@@ -250,6 +354,7 @@
     function showScreen(id) {
       document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
       $(id).classList.add("active");
+      window.scrollTo(0, 0);   // いちらんを下までスクロールしていても、次の画面は一番上から
     }
 
     function startGame(questions) {
@@ -322,7 +427,8 @@
       sounds.start.play();
       const q = queue[index];
       loadVoices(q);
-      $("status").textContent = `${index + 1}もんめ（ぜんぶで ${queue.length} もん）`;
+      // 1問だけのとき（いちらんから選んだとき）は、何問目かは出さない
+      $("status").textContent = queue.length === 1 ? "これ、なんだ？" : `${index + 1}もんめ（ぜんぶで ${queue.length} もん）`;
       $("answer").classList.add("hidden");
       $("answer").classList.remove("pop");
       $("nextBtn").style.display = "none";
@@ -519,6 +625,8 @@
     $("nextBtn").onclick = () => { index++; showQuestion(); };
     $("topBtn").onclick = goTop;
     $("backBtn").onclick = goTop;
+    $("listBtn").onclick = showList;
+    $("listBackBtn").onclick = goTop;
     $("answerEnBtn").onclick = playEnglish;
     $("answerEnBtn").onkeydown = (e) => {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); playEnglish(); }
