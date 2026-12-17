@@ -109,7 +109,25 @@
 
     .answer { text-align: center; min-height: 100px; }
     .answer .ja { font-size: clamp(26px, 8vw, 44px);  /* スマホでは1行に収まるよう小さく */ font-weight: 800; color: #e0452b; }
-    .answer .en { font-size: 24px; color: #666; }
+    /* 英語：文字かスピーカーをタップすると英語の音声が鳴る */
+    .answer .en {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+      padding: 4px 14px;
+      font-size: 24px;
+      color: #555;
+      border-radius: 999px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .answer .en:hover { background: rgba(61, 139, 255, 0.1); }
+    .answer .en:active { transform: scale(0.96); }
+    .answer .en .speaker { width: 28px; height: 28px; color: #3d8bff; flex-shrink: 0; }
+    .answer .en.playing .speaker { animation: speaker-pulse 0.6s ease-in-out infinite alternate; }
+    @keyframes speaker-pulse { from { transform: scale(1); } to { transform: scale(1.2); } }
     .answer.pop { animation: pop .5s ease-out; }
     @keyframes pop {
       0% { transform: scale(.3); opacity: 0; }
@@ -124,7 +142,7 @@
   <!-- トップ画面 -->
   <section id="top" class="screen active">
     <div class="stage top-stage">
-      <img src="images/tomato.webp" alt="トマト" />
+      <img src="images/vegetable/tomato.webp" alt="トマト" />
       <canvas id="topCover" width="560" height="560"></canvas>
     </div>
     <h1>これ、なんだ？</h1>
@@ -144,7 +162,15 @@
     <div class="timer-bar"><div id="timerFill"></div></div>
     <div class="answer hidden" id="answer">
       <div class="ja" id="answerJa"></div>
-      <div class="en" id="answerEn"></div>
+      <div class="en" id="answerEnBtn" role="button" tabindex="0" aria-label="えいごを きく">
+        <span id="answerEn"></span>
+        <svg class="speaker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" />
+          <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+          <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+        </svg>
+      </div>
     </div>
     <div>
       <button class="btn green" id="nextBtn" style="display:none">つぎの もんだい</button>
@@ -163,6 +189,9 @@
     // 7秒で答えが出るのは変わらない（動きだけゆっくりになる）
     const SPOT_SPEED = 0.98;
 
+    // 答えの音（answer.mp3）が終わってから、日本語の音声を鳴らすまでの間（ミリ秒）
+    const VOICE_DELAY = 200;
+
     const sounds = {
       start: new Audio("sounds/start.mp3"),
       timeout: new Audio("sounds/timeout.mp3"),
@@ -179,6 +208,8 @@
     let index = 0;       // 今何問目か
     let rafId = null;
     let seTimer = null;
+    let voiceTimer = null;
+    let voices = { ja: null, en: null };   // 今の問題の音声（日本語・英語）
 
     // ===== データ読み込み =====
     fetch("data.json")
@@ -242,7 +273,45 @@
     function stopAll() {
       cancelAnimationFrame(rafId);
       clearTimeout(seTimer);
+      clearTimeout(voiceTimer);
+      sounds.answer.onended = null;
       Object.values(sounds).forEach((s) => { s.pause(); s.currentTime = 0; });
+      stopVoices();
+    }
+
+    // ===== 発音の音声 =====
+    // ファイルは sounds/voice/ja/<id>.mp3 と sounds/voice/en/<id>.mp3
+    function voicePath(lang, q) {
+      return `sounds/voice/${lang}/${q.id}.mp3`;
+    }
+
+    function loadVoices(q) {
+      voices = { ja: new Audio(voicePath("ja", q)), en: new Audio(voicePath("en", q)) };
+      voices.ja.preload = "auto";
+      voices.en.preload = "auto";
+      voices.en.onplay = () => $("answerEnBtn").classList.add("playing");
+      voices.en.onpause = voices.en.onended = () => $("answerEnBtn").classList.remove("playing");
+    }
+
+    function stopVoices() {
+      Object.values(voices).forEach((a) => { if (a) { a.pause(); a.currentTime = 0; } });
+    }
+
+    // 音声ファイルがまだ無いときは、何も鳴らさずにそのまま進む
+    function playVoice(lang) {
+      stopVoices();
+      const a = voices[lang];
+      if (!a) return;
+      a.currentTime = 0;
+      a.play().catch(() => {});
+    }
+
+    function playEnglish() {
+      if ($("answer").classList.contains("hidden")) return;
+      // 日本語がこれから鳴る予定でも、英語を優先する
+      clearTimeout(voiceTimer);
+      sounds.answer.onended = null;
+      playVoice("en");
     }
 
     // ===== 1問の流れ =====
@@ -252,6 +321,7 @@
       sounds.start.currentTime = 0;
       sounds.start.play();
       const q = queue[index];
+      loadVoices(q);
       $("status").textContent = `${index + 1}もんめ（ぜんぶで ${queue.length} もん）`;
       $("answer").classList.add("hidden");
       $("answer").classList.remove("pop");
@@ -414,9 +484,12 @@
 
     function reveal(q) {
       canvas.classList.add("hide");
+      // answer.mp3 が鳴り終わったら、日本語の音声を鳴らす
+      const playJa = () => { voiceTimer = setTimeout(() => playVoice("ja"), VOICE_DELAY); };
+      sounds.answer.onended = playJa;
       sounds.answer.currentTime = 0;
-      sounds.answer.play();
-      $("answerJa").textContent = `${q.answer.ja} でした！`;
+      sounds.answer.play().catch(playJa);   // answer.mp3 が鳴らせなかったときも日本語は鳴らす
+      $("answerJa").textContent = q.answer.ja;
       $("answerEn").textContent = q.answer.en;
       $("answer").classList.remove("hidden");
       $("answer").classList.add("pop");
@@ -446,6 +519,10 @@
     $("nextBtn").onclick = () => { index++; showQuestion(); };
     $("topBtn").onclick = goTop;
     $("backBtn").onclick = goTop;
+    $("answerEnBtn").onclick = playEnglish;
+    $("answerEnBtn").onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); playEnglish(); }
+    };
     startTopSpot();
   </script>
 </body>

@@ -24,7 +24,7 @@
         "ja": "トマト",
         "en": "Tomato"
       },
-      "image": "images/tomato.webp",
+      "image": "images/vegetable/tomato.webp",
       "level": 1
     },
     {
@@ -34,7 +34,7 @@
         "ja": "きゅうり",
         "en": "Cucumber"
       },
-      "image": "images/cucumber.webp",
+      "image": "images/vegetable/cucumber.webp",
       "level": 1
     },
     {
@@ -44,7 +44,7 @@
         "ja": "にんじん",
         "en": "Carrot"
       },
-      "image": "images/carrot.webp",
+      "image": "images/vegetable/carrot.webp",
       "level": 1
     },
     {
@@ -54,7 +54,7 @@
         "ja": "なす",
         "en": "Eggplant"
       },
-      "image": "images/eggplant.webp",
+      "image": "images/vegetable/eggplant.webp",
       "level": 2
     },
     {
@@ -64,7 +64,7 @@
         "ja": "ピーマン",
         "en": "Green pepper"
       },
-      "image": "images/green_pepper.webp",
+      "image": "images/vegetable/green_pepper.webp",
       "level": 2
     },
     {
@@ -74,7 +74,7 @@
         "ja": "キャベツ",
         "en": "Cabbage"
       },
-      "image": "images/cabbage.webp",
+      "image": "images/vegetable/cabbage.webp",
       "level": 2
     },
     {
@@ -84,7 +84,7 @@
         "ja": "たまねぎ",
         "en": "Onion"
       },
-      "image": "images/onion.webp",
+      "image": "images/vegetable/onion.webp",
       "level": 2
     },
     {
@@ -92,9 +92,9 @@
       "category": "vegetable",
       "answer": {
         "ja": "れんこん",
-        "en": "Lotus root"
+        "en": "Lotus"
       },
-      "image": "images/lotus_root.webp",
+      "image": "images/vegetable/lotus_root.webp",
       "level": 3
     },
     {
@@ -104,7 +104,7 @@
         "ja": "すいか",
         "en": "Watermelon"
       },
-      "image": "images/watermelon.webp",
+      "image": "images/vegetable/watermelon.webp",
       "level": 1
     },
     {
@@ -114,17 +114,307 @@
         "ja": "パイナップル",
         "en": "Pineapple"
       },
-      "image": "images/pineapple.webp",
+      "image": "images/vegetable/pineapple.webp",
       "level": 2
     },
     {
       "id": "shiitake",
       "category": "vegetable",
       "answer": {
-        "ja": "しいたけ",
-        "en": "Shiitake mushroom"
+        "ja": "きのこ",
+        "en": "Mushroom"
       },
-      "image": "images/shiitake.webp",
+      "image": "images/vegetable/shiitake.webp",
+      "level": 3
+    },
+    {
+      "id": "dog",
+      "category": "animal",
+      "answer": {
+        "ja": "いぬ",
+        "en": "Dog"
+      },
+      "image": "images/animal/dog.webp",
+      "level": 1
+    },
+    {
+      "id": "rabbit",
+      "category": "animal",
+      "answer": {
+        "ja": "うさぎ",
+        "en": "Rabbit"
+      },
+      "image": "images/animal/rabbit.webp",
+      "level": 1
+    },
+    {
+      "id": "elephant",
+      "category": "animal",
+      "answer": {
+        "ja": "ぞう",
+        "en": "Elephant"
+      },
+      "image": "images/animal/elephant.webp",
+      "level": 1
+    },
+    {
+      "id": "giraffe",
+      "category": "animal",
+      "answer": {
+        "ja": "きりん",
+        "en": "Giraffe"
+      },
+      "image": "images/animal/giraffe.webp",
+      "level": 1
+    },
+    {
+      "id": "lion",
+      "category": "animal",
+      "answer": {
+        "ja": "ライオン",
+        "en": "Lion"
+      },
+      "image": "images/animal/lion.webp",
+      "level": 1
+    },
+    {
+      "id": "penguin",
+      "category": "animal",
+      "answer": {
+        "ja": "ペンギン",
+        "en": "Penguin"
+      },
+      "image": "images/animal/penguin.webp",
+      "level": 1
+    },
+    {
+      "id": "sheep",
+      "category": "animal",
+      "answer": {
+        "ja": "ひつじ",
+        "en": "Sheep"
+      },
+      "image": "images/animal/sheep.webp",
+      "level": 2
+    },
+    {
+      "id": "tiger",
+      "category": "animal",
+      "answer": {
+        "ja": "トラ",
+        "en": "Tiger"
+      },
+      "image": "images/animal/tiger.webp",
+      "level": 2
+    },
+    {
+      "id": "zebra",
+      "category": "animal",
+      "answer": {
+        "ja": "しまうま",
+        "en": "Zebra"
+      },
+      "image": "images/animal/zebra.webp",
+      "level": 2
+    },
+    {
+      "id": "kangaroo",
+      "category": "animal",
+      "answer": {
+        "ja": "カンガルー",
+        "en": "Kangaroo"
+      },
+      "image": "images/animal/kangaroo.webp",
+      "level": 2
+    },
+    {
+      "id": "crocodile",
+      "category": "animal",
+      "answer": {
+        "ja": "ワニ",
+        "en": "Crocodile"
+      },
+      "image": "images/animal/crocodile.webp",
+      "level": 2
+    },
+    {
+      "id": "owl",
+      "category": "animal",
+      "answer": {
+        "ja": "ふくろう",
+        "en": "Owl"
+      },
+      "image": "images/animal/owl.webp",
+      "level": 3
+    },
+    {
+      "id": "polar_bear",
+      "category": "animal",
+      "answer": {
+        "ja": "しろくま",
+        "en": "Polar bear"
+      },
+      "image": "images/animal/polar_bear.webp",
+      "level": 3
+    },
+    {
+      "id": "bus",
+      "category": "vehicle",
+      "answer": {
+        "ja": "バス",
+        "en": "Bus"
+      },
+      "image": "images/vehicle/bus.webp",
+      "level": 1
+    },
+    {
+      "id": "taxi",
+      "category": "vehicle",
+      "answer": {
+        "ja": "タクシー",
+        "en": "Taxi"
+      },
+      "image": "images/vehicle/taxi.webp",
+      "level": 1
+    },
+    {
+      "id": "train",
+      "category": "vehicle",
+      "answer": {
+        "ja": "でんしゃ",
+        "en": "Train"
+      },
+      "image": "images/vehicle/train.webp",
+      "level": 1
+    },
+    {
+      "id": "shinkansen",
+      "category": "vehicle",
+      "answer": {
+        "ja": "しんかんせん",
+        "en": "Shinkansen"
+      },
+      "image": "images/vehicle/shinkansen.webp",
+      "level": 1
+    },
+    {
+      "id": "airplane",
+      "category": "vehicle",
+      "answer": {
+        "ja": "ひこうき",
+        "en": "Airplane"
+      },
+      "image": "images/vehicle/airplane.webp",
+      "level": 1
+    },
+    {
+      "id": "police_car",
+      "category": "vehicle",
+      "answer": {
+        "ja": "パトカー",
+        "en": "Police car"
+      },
+      "image": "images/vehicle/police_car.webp",
+      "level": 1
+    },
+    {
+      "id": "ambulance",
+      "category": "vehicle",
+      "answer": {
+        "ja": "きゅうきゅうしゃ",
+        "en": "Ambulance"
+      },
+      "image": "images/vehicle/ambulance.webp",
+      "level": 1
+    },
+    {
+      "id": "fire_engine",
+      "category": "vehicle",
+      "answer": {
+        "ja": "しょうぼうしゃ",
+        "en": "Fire engine"
+      },
+      "image": "images/vehicle/fire_engine.webp",
+      "level": 1
+    },
+    {
+      "id": "motorcycle",
+      "category": "vehicle",
+      "answer": {
+        "ja": "バイク",
+        "en": "Bike"
+      },
+      "image": "images/vehicle/motorcycle.webp",
+      "level": 2
+    },
+    {
+      "id": "dump_truck",
+      "category": "vehicle",
+      "answer": {
+        "ja": "ダンプカー",
+        "en": "Dump truck"
+      },
+      "image": "images/vehicle/dump_truck.webp",
+      "level": 2
+    },
+    {
+      "id": "excavator",
+      "category": "vehicle",
+      "answer": {
+        "ja": "ショベルカー（ユンボ）",
+        "en": "Excavator"
+      },
+      "image": "images/vehicle/excavator.webp",
+      "level": 2
+    },
+    {
+      "id": "bulldozer",
+      "category": "vehicle",
+      "answer": {
+        "ja": "ブルドーザー",
+        "en": "Bulldozer"
+      },
+      "image": "images/vehicle/bulldozer.webp",
+      "level": 2
+    },
+    {
+      "id": "garbage_truck",
+      "category": "vehicle",
+      "answer": {
+        "ja": "ごみしゅうしゅうしゃ",
+        "en": "Garbage truck"
+      },
+      "image": "images/vehicle/garbage_truck.webp",
+      "level": 2
+    },
+    {
+      "id": "police_motorcycle",
+      "category": "vehicle",
+      "answer": {
+        "ja": "しろバイ",
+        "en": "Police motorcycle"
+      },
+      "image": "images/vehicle/police_motorcycle.webp",
+      "level": 3
+    },
+    {
+      "id": "postal_van",
+      "category": "vehicle",
+      "answer": {
+        "ja": "ゆうびんしゃ",
+        "en": "Mail van"
+      },
+      "image": "images/vehicle/postal_van.webp",
+      "level": 3
+    },
+    {
+      "id": "forklift",
+      "category": "vehicle",
+      "answer": {
+        "ja": "フォークリフト",
+        "en": "Forklift"
+      },
+      "image": "images/vehicle/forklift.webp",
       "level": 3
     }
   ]
